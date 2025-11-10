@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forces - Physics Education</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/modules.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🚀</span>
+                <span class="brand-text">Physics Education</span>
+                <span class="brand-subtitle">Inspired by Ellen Ochoa Learning Center</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="motion.html">Motion</a></li>
+                <li><a href="forces.html" class="active">Forces</a></li>
+                <li><a href="energy.html">Energy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="module-container">
+        <div class="module-header">
+            <h1>💪 Forces Module</h1>
+            <p>Explore Newton's laws, force interactions, and applications</p>
+            <div class="ochoa-quote-box">
+                <p class="module-quote">"What everyone in the astronaut corps shares in common is not gender or ethnic background, but motivation, perseverance, and the desire to participate in a voyage of discovery."</p>
+                <p class="module-attribution">- Dr. Ellen Ochoa</p>
+            </div>
+        </div>
+
+        <div class="demo-selector">
+            <button class="demo-btn active" data-demo="net-force">Net Force (F = ma)</button>
+            <button class="demo-btn" data-demo="inclined">Inclined Plane</button>
+            <button class="demo-btn" data-demo="spring">Spring Forces</button>
+        </div>
+
+        <div class="simulation-area">
+            <!-- Net Force Demo -->
+            <div id="net-force-demo" class="demo-content active">
+                <div class="control-panel">
+                    <h3>Newton's Second Law</h3>
+                    
+                    <div class="control-group">
+                        <label for="nf-mass">Mass (kg): <span id="nf-mass-val">10</span></label>
+                        <input type="range" id="nf-mass" min="1" max="100" value="10" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="nf-force">Force Magnitude (N): <span id="nf-force-val">50</span></label>
+                        <input type="range" id="nf-force" min="0" max="200" value="50" step="5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="nf-angle">Force Angle (°): <span id="nf-angle-val">0</span></label>
+                        <input type="range" id="nf-angle" min="0" max="360" value="0" step="5">
+                    </div>
+                    
+                    <button class="simulate-btn" id="nf-calculate">Calculate</button>
+                    
+                    <div class="info-display">
+                        <h4>Results</h4>
+                        <p>Force X: <span id="nf-fx">--</span> N</p>
+                        <p>Force Y: <span id="nf-fy">--</span> N</p>
+                        <p>Acceleration: <span id="nf-accel">--</span> m/s²</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Newton's Second Law</h4>
+                        <p><strong>F = ma</strong></p>
+                        <p>ΣF = net force</p>
+                        <p>a = F/m</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="nf-canvas" width="700" height="600"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inclined Plane Demo -->
+            <div id="inclined-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Inclined Plane</h3>
+                    
+                    <div class="control-group">
+                        <label for="inc-mass">Mass (kg): <span id="inc-mass-val">10</span></label>
+                        <input type="range" id="inc-mass" min="1" max="50" value="10" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="inc-angle">Angle (°): <span id="inc-angle-val">30</span></label>
+                        <input type="range" id="inc-angle" min="0" max="90" value="30" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="inc-friction-static">Static Friction (μₛ): <span id="inc-friction-static-val">0.5</span></label>
+                        <input type="range" id="inc-friction-static" min="0" max="1" value="0.5" step="0.05">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="inc-friction-kinetic">Kinetic Friction (μₖ): <span id="inc-friction-kinetic-val">0.3</span></label>
+                        <input type="range" id="inc-friction-kinetic" min="0" max="1" value="0.3" step="0.05">
+                    </div>
+                    
+                    <button class="simulate-btn" id="inc-calculate">Calculate</button>
+                    
+                    <div class="info-display">
+                        <h4>Results</h4>
+                        <p>Normal Force: <span id="inc-normal">--</span> N</p>
+                        <p>Parallel Force: <span id="inc-parallel">--</span> N</p>
+                        <p>Max Static Friction: <span id="inc-static">--</span> N</p>
+                        <p><strong>Will Slide: <span id="inc-slide">--</span></strong></p>
+                        <p>Acceleration: <span id="inc-accel">--</span> m/s²</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Formulas</h4>
+                        <p>N = mg·cos(θ)</p>
+                        <p>F∥ = mg·sin(θ)</p>
+                        <p>fₛ = μₛ·N</p>
+                        <p>fₖ = μₖ·N</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="inc-canvas" width="700" height="600"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spring Forces Demo -->
+            <div id="spring-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Spring Oscillation</h3>
+                    
+                    <div class="control-group">
+                        <label for="spring-k">Spring Constant (N/m): <span id="spring-k-val">10</span></label>
+                        <input type="range" id="spring-k" min="1" max="50" value="10" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="spring-mass">Mass (kg): <span id="spring-mass-val">1</span></label>
+                        <input type="range" id="spring-mass" min="0.1" max="5" value="1" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="spring-x0">Initial Displacement (m): <span id="spring-x0-val">0.5</span></label>
+                        <input type="range" id="spring-x0" min="0.1" max="2" value="0.5" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="spring-damping">Damping (kg/s): <span id="spring-damping-val">0</span></label>
+                        <input type="range" id="spring-damping" min="0" max="2" value="0" step="0.1">
+                    </div>
+                    
+                    <button class="simulate-btn" id="spring-start">Start</button>
+                    <button class="reset-btn" id="spring-stop">Stop</button>
+                    
+                    <div class="info-display">
+                        <h4>Results</h4>
+                        <p>Period: <span id="spring-period">--</span> s</p>
+                        <p>Frequency: <span id="spring-freq">--</span> Hz</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Hooke's Law</h4>
+                        <p><strong>F = -kx</strong></p>
+                        <p>ω = √(k/m)</p>
+                        <p>T = 2π/ω</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="spring-canvas" width="700" height="400"></canvas>
+                    </div>
+                    <div id="spring-graph" class="graph-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/visualizations/canvas.js"></script>
+    <script src="../js/modules/forces.js"></script>
+</body>
+</html>
+

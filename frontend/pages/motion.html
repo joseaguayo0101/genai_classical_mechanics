@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion - Physics Education</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/modules.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🚀</span>
+                <span class="brand-text">Physics Education</span>
+                <span class="brand-subtitle">Inspired by Ellen Ochoa Learning Center</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="motion.html" class="active">Motion</a></li>
+                <li><a href="forces.html">Forces</a></li>
+                <li><a href="energy.html">Energy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="module-container">
+        <div class="module-header">
+            <h1>🚀 Motion Module</h1>
+            <p>Explore different types of motion and their mathematical relationships</p>
+            <div class="ochoa-quote-box">
+                <p class="module-quote">"Don't be afraid to reach for the stars"</p>
+                <p class="module-attribution">- Dr. Ellen Ochoa</p>
+            </div>
+        </div>
+
+        <div class="demo-selector">
+            <button class="demo-btn active" data-demo="projectile">Projectile Motion</button>
+            <button class="demo-btn" data-demo="accelerated">Accelerated Motion</button>
+            <button class="demo-btn" data-demo="circular">Circular Motion</button>
+            <button class="demo-btn" data-demo="uniform">Uniform Motion</button>
+        </div>
+
+        <div class="simulation-area">
+            <!-- Projectile Motion Demo -->
+            <div id="projectile-demo" class="demo-content active">
+                <div class="control-panel">
+                    <h3>Controls</h3>
+                    
+                    <div class="control-group">
+                        <label for="proj-velocity">Initial Velocity (m/s): <span id="proj-velocity-val">20</span></label>
+                        <input type="range" id="proj-velocity" min="5" max="50" value="20" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="proj-angle">Launch Angle (°): <span id="proj-angle-val">45</span></label>
+                        <input type="range" id="proj-angle" min="0" max="90" value="45" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="proj-gravity">Gravity (m/s²): <span id="proj-gravity-val">9.81</span></label>
+                        <input type="range" id="proj-gravity" min="1" max="20" value="9.81" step="0.1">
+                    </div>
+                    
+                    <button class="simulate-btn" id="proj-simulate">Simulate</button>
+                    <button class="reset-btn" id="proj-reset">Reset</button>
+                    
+                    <div class="info-display">
+                        <h4>Results</h4>
+                        <p>Max Height: <span id="proj-max-height">--</span> m</p>
+                        <p>Range: <span id="proj-range">--</span> m</p>
+                        <p>Time of Flight: <span id="proj-time">--</span> s</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Formulas</h4>
+                        <p>x = v₀·cos(θ)·t</p>
+                        <p>y = v₀·sin(θ)·t - ½gt²</p>
+                        <p>Range = v₀²·sin(2θ)/g</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="proj-canvas" width="700" height="400"></canvas>
+                    </div>
+                    <div id="proj-graph" class="graph-container"></div>
+                </div>
+            </div>
+
+            <!-- Accelerated Motion Demo -->
+            <div id="accelerated-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Controls</h3>
+                    
+                    <div class="control-group">
+                        <label for="accel-v0">Initial Velocity (m/s): <span id="accel-v0-val">0</span></label>
+                        <input type="range" id="accel-v0" min="-20" max="20" value="0" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="accel-a">Acceleration (m/s²): <span id="accel-a-val">5</span></label>
+                        <input type="range" id="accel-a" min="-20" max="20" value="5" step="0.5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="accel-time">Time (s): <span id="accel-time-val">10</span></label>
+                        <input type="range" id="accel-time" min="1" max="20" value="10" step="1">
+                    </div>
+                    
+                    <button class="simulate-btn" id="accel-simulate">Simulate</button>
+                    <button class="reset-btn" id="accel-reset">Reset</button>
+                    
+                    <div class="formula-box">
+                        <h4>Formulas</h4>
+                        <p>x = x₀ + v₀t + ½at²</p>
+                        <p>v = v₀ + at</p>
+                        <p>v² = v₀² + 2a(x - x₀)</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="accel-canvas" width="700" height="300"></canvas>
+                    </div>
+                    <div id="accel-graph" class="graph-container"></div>
+                </div>
+            </div>
+
+            <!-- Circular Motion Demo -->
+            <div id="circular-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Controls</h3>
+                    
+                    <div class="control-group">
+                        <label for="circ-radius">Radius (m): <span id="circ-radius-val">5</span></label>
+                        <input type="range" id="circ-radius" min="1" max="10" value="5" step="0.5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="circ-omega">Angular Velocity (rad/s): <span id="circ-omega-val">1</span></label>
+                        <input type="range" id="circ-omega" min="0.1" max="5" value="1" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="circ-show-velocity" checked> Show Velocity Vector
+                        </label>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="circ-show-acceleration" checked> Show Acceleration Vector
+                        </label>
+                    </div>
+                    
+                    <button class="simulate-btn" id="circ-start">Start</button>
+                    <button class="reset-btn" id="circ-stop">Stop</button>
+                    
+                    <div class="info-display">
+                        <h4>Results</h4>
+                        <p>Tangential Velocity: <span id="circ-v-tang">--</span> m/s</p>
+                        <p>Centripetal Acceleration: <span id="circ-a-cent">--</span> m/s²</p>
+                        <p>Period: <span id="circ-period">--</span> s</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Formulas</h4>
+                        <p>v = rω</p>
+                        <p>aᶜ = v²/r = rω²</p>
+                        <p>T = 2π/ω</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="circ-canvas" width="700" height="600"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uniform Motion Demo -->
+            <div id="uniform-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Controls</h3>
+                    
+                    <div class="control-group">
+                        <label for="uniform-velocity">Velocity (m/s): <span id="uniform-velocity-val">10</span></label>
+                        <input type="range" id="uniform-velocity" min="-50" max="50" value="10" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="uniform-time">Time (s): <span id="uniform-time-val">10</span></label>
+                        <input type="range" id="uniform-time" min="1" max="20" value="10" step="1">
+                    </div>
+                    
+                    <button class="simulate-btn" id="uniform-simulate">Simulate</button>
+                    <button class="reset-btn" id="uniform-reset">Reset</button>
+                    
+                    <div class="formula-box">
+                        <h4>Formulas</h4>
+                        <p>x = x₀ + vt</p>
+                        <p>v = constant</p>
+                        <p>a = 0</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="uniform-canvas" width="700" height="300"></canvas>
+                    </div>
+                    <div id="uniform-graph" class="graph-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/visualizations/canvas.js"></script>
+    <script src="../js/modules/motion.js"></script>
+</body>
+</html>
+

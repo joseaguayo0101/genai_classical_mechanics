@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy - Physics Education</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/modules.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🚀</span>
+                <span class="brand-text">Physics Education</span>
+                <span class="brand-subtitle">Inspired by Ellen Ochoa Learning Center</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="motion.html">Motion</a></li>
+                <li><a href="forces.html">Forces</a></li>
+                <li><a href="energy.html" class="active">Energy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="module-container">
+        <div class="module-header">
+            <h1>⚡ Energy Module</h1>
+            <p>Explore energy transformations, conservation, and collisions</p>
+            <div class="ochoa-quote-box">
+                <p class="module-quote">"I tell students that the opportunities I had were a result of having a good educational background"</p>
+                <p class="module-attribution">- Dr. Ellen Ochoa</p>
+            </div>
+        </div>
+
+        <div class="demo-selector">
+            <button class="demo-btn active" data-demo="pendulum">Energy Conservation (Pendulum)</button>
+            <button class="demo-btn" data-demo="collision">Collisions</button>
+            <button class="demo-btn" data-demo="work-power">Work & Power</button>
+        </div>
+
+        <div class="simulation-area">
+            <!-- Pendulum Demo -->
+            <div id="pendulum-demo" class="demo-content active">
+                <div class="control-panel">
+                    <h3>Pendulum Energy Conservation</h3>
+                    
+                    <div class="control-group">
+                        <label for="pend-length">Length (m): <span id="pend-length-val">2</span></label>
+                        <input type="range" id="pend-length" min="0.5" max="5" value="2" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="pend-angle">Initial Angle (°): <span id="pend-angle-val">45</span></label>
+                        <input type="range" id="pend-angle" min="5" max="85" value="45" step="5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="pend-mass">Mass (kg): <span id="pend-mass-val">1</span></label>
+                        <input type="range" id="pend-mass" min="0.1" max="5" value="1" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="pend-friction"> Include Air Resistance
+                        </label>
+                    </div>
+                    
+                    <button class="simulate-btn" id="pend-start">Start</button>
+                    <button class="reset-btn" id="pend-stop">Stop</button>
+                    
+                    <div class="info-display">
+                        <h4>Energy Values</h4>
+                        <p>KE: <span id="pend-ke">--</span> J</p>
+                        <p>PE: <span id="pend-pe">--</span> J</p>
+                        <p>Total: <span id="pend-total">--</span> J</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Conservation of Energy</h4>
+                        <p><strong>E = KE + PE</strong></p>
+                        <p>KE = ½mv²</p>
+                        <p>PE = mgh</p>
+                        <p>E₀ = Eₓ (ideal)</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="pend-canvas" width="700" height="500"></canvas>
+                    </div>
+                    <div id="pend-graph" class="graph-container"></div>
+                </div>
+            </div>
+
+            <!-- Collision Demo -->
+            <div id="collision-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Collision Simulator</h3>
+                    
+                    <div class="control-group">
+                        <label for="coll-m1">Mass 1 (kg): <span id="coll-m1-val">1</span></label>
+                        <input type="range" id="coll-m1" min="0.1" max="10" value="1" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="coll-v1">Velocity 1 (m/s): <span id="coll-v1-val">10</span></label>
+                        <input type="range" id="coll-v1" min="-20" max="20" value="10" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="coll-m2">Mass 2 (kg): <span id="coll-m2-val">1</span></label>
+                        <input type="range" id="coll-m2" min="0.1" max="10" value="1" step="0.1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="coll-v2">Velocity 2 (m/s): <span id="coll-v2-val">0</span></label>
+                        <input type="range" id="coll-v2" min="-20" max="20" value="0" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>
+                            <input type="radio" name="collision-type" value="elastic" checked> Elastic
+                        </label>
+                        <label>
+                            <input type="radio" name="collision-type" value="inelastic"> Inelastic
+                        </label>
+                    </div>
+                    
+                    <button class="simulate-btn" id="coll-calculate">Calculate</button>
+                    <button class="reset-btn" id="coll-animate">Animate</button>
+                    
+                    <div class="info-display">
+                        <h4>Before Collision</h4>
+                        <p>Momentum: <span id="coll-p-before">--</span> kg·m/s</p>
+                        <p>KE: <span id="coll-ke-before">--</span> J</p>
+                        
+                        <h4>After Collision</h4>
+                        <p>v₁': <span id="coll-v1-after">--</span> m/s</p>
+                        <p>v₂': <span id="coll-v2-after">--</span> m/s</p>
+                        <p>Momentum: <span id="coll-p-after">--</span> kg·m/s</p>
+                        <p>KE: <span id="coll-ke-after">--</span> J</p>
+                        <p>KE Lost: <span id="coll-ke-lost">--</span> J</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Conservation Laws</h4>
+                        <p><strong>Momentum Conserved</strong></p>
+                        <p>p₀ = pₓ</p>
+                        <p><strong>Energy (Elastic)</strong></p>
+                        <p>KE₀ = KEₓ</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="coll-canvas" width="700" height="400"></canvas>
+                    </div>
+                    <div id="coll-graph" class="graph-container"></div>
+                </div>
+            </div>
+
+            <!-- Work & Power Demo -->
+            <div id="work-power-demo" class="demo-content">
+                <div class="control-panel">
+                    <h3>Work & Power Calculator</h3>
+                    
+                    <div class="control-group">
+                        <label for="wp-force">Force (N): <span id="wp-force-val">50</span></label>
+                        <input type="range" id="wp-force" min="0" max="200" value="50" step="5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="wp-distance">Distance (m): <span id="wp-distance-val">10</span></label>
+                        <input type="range" id="wp-distance" min="0" max="50" value="10" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="wp-angle">Angle (°): <span id="wp-angle-val">0</span></label>
+                        <input type="range" id="wp-angle" min="0" max="180" value="0" step="5">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="wp-time">Time (s): <span id="wp-time-val">5</span></label>
+                        <input type="range" id="wp-time" min="0.1" max="20" value="5" step="0.5">
+                    </div>
+                    
+                    <button class="simulate-btn" id="wp-calculate">Calculate</button>
+                    
+                    <div class="info-display">
+                        <h4>Results</h4>
+                        <p>Work Done: <span id="wp-work">--</span> J</p>
+                        <p>Power: <span id="wp-power">--</span> W</p>
+                        <p>Effective Force: <span id="wp-eff-force">--</span> N</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4>Formulas</h4>
+                        <p><strong>W = F·d·cos(θ)</strong></p>
+                        <p><strong>P = W/t</strong></p>
+                        <p>1 Watt = 1 J/s</p>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <div class="canvas-container">
+                        <canvas id="wp-canvas" width="700" height="500"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/visualizations/canvas.js"></script>
+    <script src="../js/modules/energy.js"></script>
+</body>
+</html>
+
