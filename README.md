@@ -308,4 +308,3 @@ For issues or questions:
 **Built with ❤️ for Physics Education**
 
 *"Physics is not just equations; it's understanding the universe through visualization and experimentation."*
-
